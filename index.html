@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CR33PIA — Fan Portal | Dark Electronic Music Universe</title>
+  <meta name="description" content="Official CR33PIA fan portal. Discography, lyrics, fan community. Dive into the dark universe of alternative electronic music." />
+  <meta name="keywords" content="CR33PIA, fan portal, dark electronic, alternative, gothic, music, Circus, Running On Empty, Teeth First" />
+  <meta property="og:title" content="CR33PIA — Fan Portal" />
+  <meta property="og:description" content="Dive into the dark universe of CR33PIA — alternative electronic music." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>" />
+</head>
+<body class="scanlines">
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo" id="nav-logo">
+        <span class="nav__logo-icon">👁️</span>
+        <span>CR33PIA</span>
+      </a>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#tracks" class="nav__link" id="nav-tracks">Tracks</a></li>
+        <li><a href="#about" class="nav__link" id="nav-about">About</a></li>
+        <li><a href="#platforms" class="nav__link" id="nav-platforms">Listen</a></li>
+        <li><a href="#community" class="nav__link" id="nav-community">Community</a></li>
+        <li><a href="#player" class="nav__link" id="nav-player">Player</a></li>
+      </ul>
+      <a href="#community" class="nav__cta" id="nav-join-btn">Join Us</a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <img src="assets/images/hero-bg.png" alt="CR33PIA atmospheric art" />
+      <div class="hero__bg-gradient"></div>
+    </div>
+    <div class="hero__particles" id="particles-container"></div>
+    <div class="hero__content">
+      <div class="hero__label">
+        <span class="dot"></span>
+        Fan Portal
+      </div>
+      <h1 class="hero__title glitch" data-text="CR33PIA">CR33PIA</h1>
+      <p class="hero__subtitle">
+        The dark universe of alternative electronics. Dive into the atmosphere of dark sound,
+        glitch and&nbsp;digital chaos.
+      </p>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <div class="hero__stat-value" id="stat-listeners">394.9K</div>
+          <div class="hero__stat-label">Monthly listeners</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-value" id="stat-streams">15.1M</div>
+          <div class="hero__stat-label">Total streams</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-value" id="stat-tracks">10+</div>
+          <div class="hero__stat-label">Tracks</div>
+        </div>
+      </div>
+      <div class="hero__actions">
+        <a href="#tracks" class="btn btn--primary" id="hero-listen-btn">
+          <span class="btn__icon">▶</span>
+          Listen Now
+        </a>
+        <a href="#about" class="btn btn--ghost" id="hero-about-btn">
+          <span class="btn__icon">◈</span>
+          Learn More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DISCOGRAPHY ====== -->
+  <section class="section tracks" id="tracks">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">// Discography</span>
+        <h2 class="section__title">Top Tracks</h2>
+        <p class="section__desc">
+          Atmospheric, dark, immersive — every CR33PIA track is a journey into the digital void.
+        </p>
+        <div class="section__divider"></div>
+      </div>
+      <div class="tracks__grid">
+
+        <!-- Track 1: Circus -->
+        <div class="track-card reveal reveal-delay-1" id="track-circus">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-circus.png" alt="Circus — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Circus</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">2.5M ▶</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 2: Running On Empty -->
+        <div class="track-card reveal reveal-delay-2" id="track-running">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-running.png" alt="Running On Empty — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Running On Empty</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">1.9M ▶</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 3: Fine -->
+        <div class="track-card reveal reveal-delay-3" id="track-fine">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-fine.png" alt="Fine — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Fine</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">1.7M ▶</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 4: Teeth First -->
+        <div class="track-card reveal reveal-delay-4" id="track-teeth">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-teeth.png" alt="Teeth First — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Teeth First</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">1.5M ▶</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 5: Hisss -->
+        <div class="track-card reveal reveal-delay-5" id="track-hisss">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-hisss.png" alt="Hisss — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Hisss</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">319K ▶</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 6: Creep -->
+        <div class="track-card reveal reveal-delay-1" id="track-creep">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-circus.png" alt="Creep — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Creep</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">New ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 7: Use Me -->
+        <div class="track-card reveal reveal-delay-2" id="track-useme">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-fine.png" alt="Use Me — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Use Me</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">2026 ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track 8: Kill Switch -->
+        <div class="track-card reveal reveal-delay-3" id="track-killswitch">
+          <div class="track-card__cover">
+            <img src="assets/images/cover-teeth.png" alt="Kill Switch — CR33PIA" loading="lazy" />
+            <div class="track-card__play">
+              <div class="track-card__play-btn">▶</div>
+            </div>
+          </div>
+          <div class="track-card__info">
+            <h3 class="track-card__title">Kill Switch</h3>
+            <div class="track-card__meta">
+              <span class="track-card__artist">CR33PIA</span>
+              <span class="track-card__streams">2026 ✦</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__visual reveal">
+          <div class="about__image-wrapper">
+            <img src="assets/images/hero-bg.png" alt="CR33PIA visual art" />
+          </div>
+          <div class="about__image-glow"></div>
+        </div>
+        <div class="about__text">
+          <span class="section__tag reveal">// About</span>
+          <h2 class="reveal reveal-delay-1">
+            Who is <span>CR33PIA</span>?
+          </h2>
+          <p class="reveal reveal-delay-2">
+            CR33PIA is an enigmatic music project shrouded in mystery.
+            No face, no history — just pure, dark sound that pulls you in
+            from the very first second. Dark electronics, gothic motifs
+            and glitch elements create a unique atmosphere of digital nightmare.
+          </p>
+          <p class="reveal reveal-delay-3">
+            Since appearing on streaming platforms, the project has amassed
+            <strong>over 15 million streams</strong> and nearly
+            <strong>400K monthly listeners</strong>. Tracks like «Circus»,
+            «Running On Empty» and «Fine» have become the calling cards
+            of this mysterious artist.
+          </p>
+          <p class="reveal reveal-delay-4">
+            An active release schedule — a new track every month: from «Teeth First» (January 2026)
+            to «Creep» (May 2026). Each new song is another fragment
+            of the dark mosaic that fans piece together.
+          </p>
+          <div class="about__tags reveal reveal-delay-5">
+            <span class="about__tag">Dark Electronic</span>
+            <span class="about__tag">Alternative</span>
+            <span class="about__tag">Gothic</span>
+            <span class="about__tag">Glitch</span>
+            <span class="about__tag">Experimental</span>
+            <span class="about__tag">Atmospheric</span>
+          </div>
+          <div class="about__links reveal reveal-delay-6" style="margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="https://medium.com/@cr33pia/cr33pia-ai-artist-what-this-project-is-and-how-its-made-ac6b6c85b26f" target="_blank" rel="noopener" class="btn btn--ghost" style="padding: 10px 20px; font-size: 0.8rem;">
+              <span class="btn__icon">📝</span> Medium: About the project
+            </a>
+            <a href="https://aimcharts.com/magazine/ai-artist-of-week-cr33pia-2026-04-16" target="_blank" rel="noopener" class="btn btn--ghost" style="padding: 10px 20px; font-size: 0.8rem;">
+              <span class="btn__icon">📰</span> AiMCharts Review
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STREAMING PLATFORMS ====== -->
+  <section class="section platforms" id="platforms">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">// Where to Listen</span>
+        <h2 class="section__title">Streaming Platforms</h2>
+        <p class="section__desc">
+          CR33PIA is available on all major platforms. Pick yours and dive into the sound.
+        </p>
+        <div class="section__divider"></div>
+      </div>
+      <div class="platforms__grid">
+        <a href="https://open.spotify.com/artist/0qyYZ1jH3kYBdWUpJNGukG?si=783d070a2ece4f87" target="_blank" rel="noopener" class="platform-card reveal reveal-delay-1" id="platform-spotify">
+          <div class="platform-card__icon platform-card__icon--spotify">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          </div>
+          <div class="platform-card__info">
+            <h3>Spotify</h3>
+            <p>394.9K monthly listeners</p>
+          </div>
+          <span class="platform-card__arrow">→</span>
+        </a>
+        <a href="https://music.apple.com/us/artist/cr33pia/1825339336" target="_blank" rel="noopener" class="platform-card reveal reveal-delay-2" id="platform-apple">
+          <div class="platform-card__icon platform-card__icon--apple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043A5.022 5.022 0 0019.7.178C18.893.044 18.074 0 17.26 0H6.74c-.813 0-1.634.044-2.44.178a5.023 5.023 0 00-1.875.713C1.307 1.624.562 2.624.245 3.934a9.23 9.23 0 00-.24 2.19C0 6.337 0 6.55 0 6.762v10.476c0 .212 0 .425.006.637a9.23 9.23 0 00.24 2.19c.317 1.31 1.062 2.31 2.18 3.043.587.38 1.21.644 1.875.713.806.134 1.627.178 2.44.178h10.52c.813 0 1.634-.044 2.44-.178.664-.069 1.287-.334 1.875-.713 1.117-.733 1.862-1.733 2.18-3.043a9.23 9.23 0 00.24-2.19c.006-.213.006-.426.006-.638V6.762c-.001-.212-.001-.425-.007-.638zM12 19.735c-4.28 0-7.735-3.455-7.735-7.735S7.72 4.265 12 4.265 19.735 7.72 19.735 12 16.28 19.735 12 19.735zm0-11.97a4.235 4.235 0 100 8.47 4.235 4.235 0 000-8.47z"/></svg>
+          </div>
+          <div class="platform-card__info">
+            <h3>Apple Music</h3>
+            <p>All tracks &amp; singles</p>
+          </div>
+          <span class="platform-card__arrow">→</span>
+        </a>
+        <a href="https://music.youtube.com/channel/UCfvjPKqGU49RQuE8c9-2eSw" target="_blank" rel="noopener" class="platform-card reveal reveal-delay-3" id="platform-youtube">
+          <div class="platform-card__icon platform-card__icon--youtube">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </div>
+          <div class="platform-card__info">
+            <h3>YouTube</h3>
+            <p>Visualizers &amp; videos</p>
+          </div>
+          <span class="platform-card__arrow">→</span>
+        </a>
+        <a href="https://www.amazon.com/music/player/artists/B0FH2PY78S/cr33pia" target="_blank" rel="noopener" class="platform-card reveal reveal-delay-4" id="platform-amazon">
+          <div class="platform-card__icon platform-card__icon--amazon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" font-size="14" font-weight="900" font-family="sans-serif">AM</text></svg>
+          </div>
+          <div class="platform-card__info">
+            <h3>Amazon Music</h3>
+            <p>New releases &amp; playlists</p>
+          </div>
+          <span class="platform-card__arrow">→</span>
+        </a>
+        <a href="https://www.deezer.com/en/artist/334781581" target="_blank" rel="noopener" class="platform-card reveal reveal-delay-5" id="platform-deezer">
+          <div class="platform-card__icon platform-card__icon--deezer">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="15" width="4" height="4"/><rect x="8" y="11" width="4" height="8"/><rect x="13" y="7" width="4" height="12"/><rect x="18" y="11" width="4" height="8"/></svg>
+          </div>
+          <div class="platform-card__info">
+            <h3>Deezer</h3>
+            <p>High quality audio</p>
+          </div>
+          <span class="platform-card__arrow">→</span>
+        </a>
+        <a href="https://tidal.com/artist/63363625" target="_blank" rel="noopener" class="platform-card reveal reveal-delay-1" id="platform-tidal">
+          <div class="platform-card__icon platform-card__icon--tidal">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4L15.5 7.5L12 11L8.5 7.5zM6.5 9.5L10 13L6.5 16.5L3 13zM17.5 9.5L21 13L17.5 16.5L14 13zM12 15L15.5 18.5L12 22L8.5 18.5z"/></svg>
+          </div>
+          <div class="platform-card__info">
+            <h3>Tidal</h3>
+            <p>Lossless audio</p>
+          </div>
+          <span class="platform-card__arrow">→</span>
+        </a>
+        <a href="https://linktr.ee/CR33PIA" target="_blank" rel="noopener" class="platform-card reveal reveal-delay-2" id="platform-linktree">
+          <div class="platform-card__icon platform-card__icon--soundcloud">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+          </div>
+          <div class="platform-card__info">
+            <h3>Linktree</h3>
+            <p>All platforms</p>
+          </div>
+          <span class="platform-card__arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== COMMUNITY ====== -->
+  <section class="section community" id="community">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">// Community</span>
+        <h2 class="section__title">Become Part of the Dark</h2>
+        <p class="section__desc">
+          Join the CR33PIA community — share theories, discuss tracks
+          and immerse yourself in the atmosphere together.
+        </p>
+        <div class="section__divider"></div>
+      </div>
+      <div class="community__grid">
+        <!-- Telegram -->
+        <div class="social-card social-card--telegram reveal reveal-delay-1" id="social-telegram">
+          <div class="social-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </div>
+          <h3 class="social-card__title">Telegram Channel</h3>
+          <p class="social-card__desc">
+            News, lyric breakdowns, exclusive content and fan discussions.
+            Be the first to know about new releases.
+          </p>
+          <a href="https://t.me/cr33pia" target="_blank" rel="noopener" class="social-card__btn" id="btn-telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            Subscribe
+          </a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="social-card social-card--instagram reveal reveal-delay-2" id="social-instagram">
+          <div class="social-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <h3 class="social-card__title">Instagram</h3>
+          <p class="social-card__desc">
+            CR33PIA visual aesthetics — dark artwork, lyric carousels
+            and atmospheric Reels for every new track.
+          </p>
+          <a href="https://instagram.com/cr33pia" target="_blank" rel="noopener" class="social-card__btn" id="btn-instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Follow
+          </a>
+        </div>
+
+
+
+        <!-- TikTok -->
+        <div class="social-card social-card--tiktok reveal reveal-delay-4" id="social-tiktok">
+          <div class="social-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </div>
+          <h3 class="social-card__title">TikTok</h3>
+          <p class="social-card__desc">
+            Edits, viral clips and audiovisual experiments.
+          </p>
+          <a href="https://tiktok.com/@cr33pia" target="_blank" rel="noopener" class="social-card__btn" id="btn-tiktok">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            Watch
+          </a>
+        </div>
+
+        <!-- X (Twitter) -->
+        <div class="social-card social-card--x reveal reveal-delay-5" id="social-x">
+          <div class="social-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+          <h3 class="social-card__title">X (Twitter)</h3>
+          <p class="social-card__desc">
+            Announcements, thoughts and direct interaction with the community.
+          </p>
+          <a href="https://x.com/cr33pia" target="_blank" rel="noopener" class="social-card__btn" id="btn-x">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            Follow
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PLAYER SECTION ====== -->
+  <section class="section player-section" id="player">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">// Listen</span>
+        <h2 class="section__title">CR33PIA Mini Player</h2>
+        <p class="section__desc">
+          Dive into the sound — pick a track and feel the atmosphere of digital darkness.
+        </p>
+        <div class="section__divider"></div>
+      </div>
+      <div class="player-container reveal reveal-delay-1">
+        <!-- Track selector -->
+        <div class="player-tracklist" id="player-tracklist">
+          <div class="player-track active" data-track="0" id="ptrack-0">
+            <span class="player-track__num">01</span>
+            <span class="player-track__name">Circus</span>
+            <span class="player-track__duration">3:12</span>
+          </div>
+          <div class="player-track" data-track="1" id="ptrack-1">
+            <span class="player-track__num">02</span>
+            <span class="player-track__name">Running On Empty</span>
+            <span class="player-track__duration">2:58</span>
+          </div>
+          <div class="player-track" data-track="2" id="ptrack-2">
+            <span class="player-track__num">03</span>
+            <span class="player-track__name">Fine</span>
+            <span class="player-track__duration">2:44</span>
+          </div>
+          <div class="player-track" data-track="3" id="ptrack-3">
+            <span class="player-track__num">04</span>
+            <span class="player-track__name">Teeth First</span>
+            <span class="player-track__duration">2:31</span>
+          </div>
+          <div class="player-track" data-track="4" id="ptrack-4">
+            <span class="player-track__num">05</span>
+            <span class="player-track__name">Hisss</span>
+            <span class="player-track__duration">2:18</span>
+          </div>
+        </div>
+
+        <!-- Main player UI -->
+        <div class="player-main">
+          <div class="player-cover">
+            <img src="assets/images/cover-circus.png" alt="Track cover" id="player-cover-img" />
+            <div class="player-cover__glow" id="player-cover-glow"></div>
+          </div>
+          <div class="player-info">
+            <div class="player-track-title" id="player-title">Circus</div>
+            <div class="player-track-artist">CR33PIA</div>
+            <!-- Canvas visualizer -->
+            <canvas class="player-canvas" id="player-canvas" width="320" height="64"></canvas>
+            <!-- Controls -->
+            <div class="player-controls">
+              <button class="player-btn" id="player-prev" title="Previous">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              </button>
+              <button class="player-btn player-btn--play" id="player-play" title="Play / Pause">
+                <svg class="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button class="player-btn" id="player-next" title="Next">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zm2-8.14 4.96 3.14L8 16.14V9.86zm7.5-3.86h2v12h-2z"/></svg>
+              </button>
+            </div>
+            <!-- Progress bar -->
+            <div class="player-progress" id="player-progress">
+              <div class="player-progress__bar" id="player-progress-bar"></div>
+            </div>
+            <div class="player-time">
+              <span id="player-time-cur">0:00</span>
+              <span id="player-time-total">0:00</span>
+            </div>
+            <!-- Spotify link -->
+            <a href="https://open.spotify.com/artist/0qyYZ1jH3kYBdWUpJNGukG" target="_blank" rel="noopener" class="player-spotify-link" id="player-spotify-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              Open on Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SUBSCRIBE SECTION ====== -->
+  <section class="section subscribe-section" id="subscribe">
+    <div class="container">
+      <div class="subscribe-inner reveal">
+        <div class="subscribe-icon">📡</div>
+        <h2 class="subscribe-title">Connect to CR33PIA Network</h2>
+        <p class="subscribe-desc">
+          Get exclusive news, hidden tracks and lore fragments first.
+          For the chosen ones only.
+        </p>
+        <form class="subscribe-form" id="subscribe-form" novalidate>
+          <div class="subscribe-input-wrap">
+            <input
+              type="email"
+              id="subscribe-email"
+              class="subscribe-input"
+              placeholder="your@email.xyz"
+              autocomplete="email"
+              required
+            />
+            <button type="submit" class="subscribe-btn" id="subscribe-btn">
+              <span class="subscribe-btn__text">Connect</span>
+              <span class="subscribe-btn__icon">→</span>
+            </button>
+          </div>
+          <div class="subscribe-msg" id="subscribe-msg"></div>
+        </form>
+        <p class="subscribe-fine">No spam. Only signals from the void.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <div class="footer__logo">CR33PIA</div>
+      <ul class="footer__links">
+        <li><a href="#tracks" id="footer-tracks">Tracks</a></li>
+        <li><a href="#about" id="footer-about">About</a></li>
+        <li><a href="#platforms" id="footer-platforms">Listen</a></li>
+        <li><a href="#community" id="footer-community">Community</a></li>
+      </ul>
+      <p class="footer__copy">
+        © 2026 <span>CR33PIA Fan Portal</span> — Made by fans for fans.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ====== ARG TERMINAL ====== -->
+  <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
+    <div class="terminal-window" id="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="terminal-dot terminal-dot--red"></span>
+          <span class="terminal-dot terminal-dot--yellow"></span>
+          <span class="terminal-dot terminal-dot--green"></span>
+        </div>
+        <span class="terminal-title">CR33PIA_SYSTEM v3.3.1</span>
+        <button class="terminal-close" id="terminal-close" title="Close [Esc]">✕</button>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-output" id="terminal-output"></div>
+        <div class="terminal-input-row">
+          <span class="terminal-prompt">CR33PIA:~$</span>
+          <input
+            type="text"
+            class="terminal-input"
+            id="terminal-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="enter command..."
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="terminal-trigger" id="terminal-trigger" title="Open terminal [~]">
+    <span class="terminal-trigger__icon">⌨</span>
+    <span class="terminal-trigger__text">TERMINAL</span>
+  </button>
+
+  <!-- ====== SCRIPTS ====== -->
+  <script src="app.js"></script>
+</body>
+</html>

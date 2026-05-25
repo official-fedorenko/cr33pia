@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CR33PIA — Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #06030f;
+      --bg2: #0d0818;
+      --surface: rgba(168, 85, 247, 0.06);
+      --surface2: rgba(168, 85, 247, 0.12);
+      --border: rgba(168, 85, 247, 0.2);
+      --border-hover: rgba(168, 85, 247, 0.5);
+      --accent: #a855f7;
+      --accent2: #ec4899;
+      --cyan: #06b6d4;
+      --text: #e2d9f3;
+      --text-muted: #7c6f9a;
+      --success: #22d3a0;
+      --error: #f43f5e;
+      --warn: #f59e0b;
+      --font-mono: 'Share Tech Mono', monospace;
+      --font: 'Inter', sans-serif;
+      --radius: 12px;
+      --nav-w: 220px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─────────── NOISE OVERLAY ─────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─────────── LOGIN SCREEN ─────────── */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 40%, rgba(168,85,247,0.15) 0%, transparent 65%);
+    }
+
+    .login-card {
+      background: rgba(13, 8, 24, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 420px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 60px rgba(168, 85, 247, 0.1), 0 0 0 1px rgba(168,85,247,0.05);
+      text-align: center;
+      animation: fadeUp 0.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-icon { font-size: 2.5rem; margin-bottom: 16px; }
+    .login-title { font-family: var(--font-mono); font-size: 1.4rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .login-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 32px; letter-spacing: 0.05em; }
+
+    .login-input {
+      width: 100%;
+      background: rgba(168,85,247,0.08);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+    }
+    .login-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(168,85,247,0.15); }
+
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .login-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .login-btn:active { transform: translateY(0); }
+
+    .login-error {
+      color: var(--error);
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    /* ─────────── DASHBOARD LAYOUT ─────────── */
+    #dashboard { display: none; min-height: 100vh; }
+    #dashboard.active { display: flex; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--nav-w);
+      min-height: 100vh;
+      background: rgba(13, 8, 24, 0.95);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-logo {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      padding: 0 20px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .sidebar-logo span { color: var(--text-muted); font-size: 0.7rem; display: block; margin-top: 2px; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      letter-spacing: 0.04em;
+      border-left: 2px solid transparent;
+    }
+    .nav-item:hover { background: var(--surface); color: var(--text); }
+    .nav-item.active { color: var(--accent); background: var(--surface2); border-left-color: var(--accent); }
+    .nav-item .ni { font-size: 1rem; width: 20px; text-align: center; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 20px 0;
+      border-top: 1px solid var(--border);
+    }
+    .logout-btn {
+      width: 100%;
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: var(--error);
+      border-radius: var(--radius);
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: background 0.2s;
+    }
+    .logout-btn:hover { background: rgba(244, 63, 94, 0.2); }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+      max-width: calc(100vw - var(--nav-w));
+    }
+
+    .page-header {
+      margin-bottom: 28px;
+    }
+    .page-header h1 {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+    .page-header p { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+
+    /* Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--border-hover); }
+    .stat-card__value { font-family: var(--font-mono); font-size: 2rem; color: var(--accent); font-weight: 700; }
+    .stat-card__label { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+    /* Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .panel-header h2 { font-family: var(--font-mono); font-size: 1rem; color: var(--text); letter-spacing: 0.06em; }
+
+    /* Table */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .data-table th {
+      text-align: left;
+      padding: 10px 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(168,85,247,0.06);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: rgba(168,85,247,0.04); }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+    }
+    .badge--fragment { background: rgba(168,85,247,0.15); color: var(--accent); border: 1px solid rgba(168,85,247,0.3); }
+    .badge--secret   { background: rgba(6,182,212,0.12); color: var(--cyan); border: 1px solid rgba(6,182,212,0.3); }
+    .badge--active   { background: rgba(34,211,160,0.12); color: var(--success); border: 1px solid rgba(34,211,160,0.3); }
+    .badge--inactive { background: rgba(244,63,94,0.1); color: var(--error); border: 1px solid rgba(244,63,94,0.2); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-size: 0.8rem; font-family: var(--font-mono); letter-spacing: 0.05em; cursor: pointer; border: none; transition: opacity 0.2s, transform 0.15s; }
+    .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn--primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+    .btn--danger  { background: rgba(244,63,94,0.15); color: var(--error); border: 1px solid rgba(244,63,94,0.3); }
+    .btn--ghost   { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn--sm      { padding: 5px 10px; font-size: 0.72rem; }
+
+    /* Form inputs */
+    .form-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+    .form-label { font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); letter-spacing: 0.06em; }
+    .form-input, .form-select, .form-textarea {
+      background: rgba(168,85,247,0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-select { cursor: pointer; }
+    .form-textarea { resize: vertical; min-height: 80px; }
+
+    /* Alert / Notification */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      margin-bottom: 16px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert--success { background: rgba(34,211,160,0.1); color: var(--success); border: 1px solid rgba(34,211,160,0.25); }
+    .alert--error   { background: rgba(244,63,94,0.1); color: var(--error); border: 1px solid rgba(244,63,94,0.2); }
+
+    /* Broadcast textarea */
+    .broadcast-textarea {
+      background: rgba(168,85,247,0.06);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 12px;
+    }
+    .broadcast-textarea:focus { border-color: var(--accent); }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.2); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+
+    /* Tabs */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main-content { padding: 16px; max-width: 100vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== LOGIN SCREEN ====== -->
+  <div id="login-screen">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <div class="login-title">CR33PIA_ADMIN</div>
+      <div class="login-sub">// RESTRICTED ACCESS — AUTHORIZED PERSONNEL ONLY</div>
+      <input type="password" id="admin-password" class="login-input" placeholder="Enter access code..." autocomplete="off" />
+      <button class="login-btn" id="login-btn">AUTHENTICATE →</button>
+      <div class="login-error" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ====== DASHBOARD ====== -->
+  <div id="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        CR33PIA
+        <span>// ADMIN PANEL v1.0</span>
+      </div>
+      <nav>
+        <div class="nav-item active" data-tab="overview">
+          <span class="ni">📊</span> Overview
+        </div>
+        <div class="nav-item" data-tab="subscribers">
+          <span class="ni">📧</span> Subscribers
+        </div>
+        <div class="nav-item" data-tab="telegram">
+          <span class="ni">📱</span> Telegram Users
+        </div>
+        <div class="nav-item" data-tab="lore">
+          <span class="ni">📁</span> ARG Lore
+        </div>
+        <div class="nav-item" data-tab="tracks">
+          <span class="ni">🎵</span> Tracks
+        </div>
+        <div class="nav-item" data-tab="broadcast">
+          <span class="ni">📡</span> Broadcast
+        </div>
+        <div class="nav-item" data-tab="commands">
+          <span class="ni">🤖</span> Bot Commands
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-btn">[ DISCONNECT ]</button>
+      </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="main-content">
+
+      <!-- ─── OVERVIEW ─── -->
+      <div class="tab-content active" id="tab-overview">
+        <div class="page-header">
+          <h1>// SYSTEM OVERVIEW</h1>
+          <p>Real-time status of the CR33PIA network.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-card__value" id="stat-web-subs">—</div><div class="stat-card__label">WEB SUBSCRIBERS</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="stat-tg-users">—</div><div class="stat-card__label">TELEGRAM USERS</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="stat-lore-count">—</div><div class="stat-card__label">LORE FRAGMENTS</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="stat-tracks-count">—</div><div class="stat-card__label">ACTIVE TRACKS</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>⚡ QUICK ACTIONS</h2></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn--primary" onclick="showTab('broadcast')">📡 Send Broadcast</button>
+            <button class="btn btn--ghost" onclick="showTab('lore')">📁 Manage Lore</button>
+            <button class="btn btn--ghost" onclick="showTab('tracks')">🎵 Manage Tracks</button>
+            <button class="btn btn--ghost" onclick="showTab('subscribers')">📧 View Subscribers</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SUBSCRIBERS ─── -->
+      <div class="tab-content" id="tab-subscribers">
+        <div class="page-header">
+          <h1>// WEB SUBSCRIBERS</h1>
+          <p>Users who subscribed via the website form.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>EMAIL LIST</h2>
+            <button class="btn btn--ghost btn--sm" onclick="loadSubscribers()">↻ Refresh</button>
+          </div>
+          <div id="alert-subscribers" class="alert"></div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>EMAIL</th><th>SUBSCRIBED AT</th><th>ACTION</th></tr></thead>
+              <tbody id="subscribers-tbody"><tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── TELEGRAM USERS ─── -->
+      <div class="tab-content" id="tab-telegram">
+        <div class="page-header">
+          <h1>// TELEGRAM USERS</h1>
+          <p>Users who interacted with the CR33PIA Telegram bot.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2>USER LIST</h2>
+            <button class="btn btn--ghost btn--sm" onclick="loadTelegramUsers()">↻ Refresh</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>TG ID</th><th>USERNAME</th><th>NAME</th><th>EMAIL</th><th>ARG STAGE</th><th>JOINED</th><th>ACTION</th></tr></thead>
+              <tbody id="tg-users-tbody"><tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── LORE ─── -->
+      <div class="tab-content" id="tab-lore">
+        <div class="page-header">
+          <h1>// ARG LORE FRAGMENTS</h1>
+          <p>Manage the ARG mystery texts displayed in the terminal and Telegram bot.</p>
+        </div>
+
+        <!-- Add form -->
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header"><h2>+ ADD FRAGMENT</h2></div>
+          <div id="alert-lore" class="alert"></div>
+          <div class="form-row">
+            <div class="form-group" style="max-width:180px;">
+              <label class="form-label">TYPE</label>
+              <select id="lore-type" class="form-select">
+                <option value="fragment">fragment</option>
+                <option value="secret">secret</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CONTENT</label>
+              <textarea id="lore-content" class="form-textarea" placeholder='E.g. "She was born from noise..."'></textarea>
+            </div>
+          </div>
+          <button class="btn btn--primary" onclick="addLoreFragment()">+ ADD FRAGMENT</button>
+        </div>
+
+        <!-- Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>FRAGMENT LIST</h2>
+            <button class="btn btn--ghost btn--sm" onclick="loadLore()">↻ Refresh</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>TYPE</th><th>CONTENT</th><th>ACTION</th></tr></thead>
+              <tbody id="lore-tbody"><tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── TRACKS ─── -->
+      <div class="tab-content" id="tab-tracks">
+        <div class="page-header">
+          <h1>// TRACKS MANAGEMENT</h1>
+          <p>Manage the track list visible on the website and in the Telegram bot.</p>
+        </div>
+
+        <!-- Add track form -->
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header"><h2>+ ADD TRACK</h2></div>
+          <div id="alert-tracks" class="alert"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">TITLE</label>
+              <input type="text" id="track-title" class="form-input" placeholder="Track name..." />
+            </div>
+            <div class="form-group" style="max-width:120px;">
+              <label class="form-label">DURATION (sec)</label>
+              <input type="number" id="track-duration" class="form-input" placeholder="180" />
+            </div>
+            <div class="form-group" style="max-width:140px;">
+              <label class="form-label">STREAMS</label>
+              <input type="text" id="track-streams" class="form-input" placeholder="1.5M ▶" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">COVER PATH</label>
+              <input type="text" id="track-cover" class="form-input" placeholder="assets/images/cover-xyz.png" />
+            </div>
+          </div>
+          <button class="btn btn--primary" onclick="addTrack()">+ ADD TRACK</button>
+        </div>
+
+        <!-- Tracks table -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>TRACK LIST</h2>
+            <button class="btn btn--ghost btn--sm" onclick="loadTracks()">↻ Refresh</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>TITLE</th><th>DURATION</th><th>STREAMS</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+              <tbody id="tracks-tbody"><tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BROADCAST ─── -->
+      <div class="tab-content" id="tab-broadcast">
+        <div class="page-header">
+          <h1>// BROADCAST</h1>
+          <p>Send a message to all Telegram bot subscribers.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2>📡 TELEGRAM BROADCAST</h2></div>
+          <div id="alert-broadcast" class="alert"></div>
+          <textarea class="broadcast-textarea" id="broadcast-msg" placeholder="Type your broadcast message here...&#10;&#10;E.g.: New track dropped! 🎵 'Kill Switch' is out now. Listen on Spotify ➜ https://open.spotify.com/artist/..."></textarea>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <button class="btn btn--primary" id="broadcast-btn" onclick="sendBroadcast()">
+              <span id="broadcast-btn-text">📡 SEND BROADCAST</span>
+            </button>
+            <span style="color:var(--text-muted);font-size:0.78rem;font-family:var(--font-mono);">Will be sent to all registered Telegram users.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BOT COMMANDS ─── -->
+      <div class="tab-content" id="tab-commands">
+        <div class="page-header">
+          <h1>// TELEGRAM BOT COMMANDS</h1>
+          <p>Manage dynamic custom slash commands and text replies for the Telegram bot.</p>
+        </div>
+
+        <!-- Add command form -->
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header"><h2>+ ADD / UPDATE COMMAND</h2></div>
+          <div id="alert-commands" class="alert"></div>
+          <div class="form-row" style="flex-direction: column;">
+            <div class="form-group" style="max-width:300px; margin-bottom:12px;">
+              <label class="form-label">COMMAND NAME (e.g. "links" for /links)</label>
+              <input type="text" id="command-name" class="form-input" placeholder="links" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">RESPONSE TEXT</label>
+              <textarea id="command-text" class="form-textarea" placeholder="Enter what the bot should reply when this command is triggered..."></textarea>
+            </div>
+          </div>
+          <button class="btn btn--primary" onclick="addBotCommand()">💾 SAVE COMMAND</button>
+        </div>
+
+        <!-- Commands list -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>COMMAND LIST</h2>
+            <button class="btn btn--ghost btn--sm" onclick="loadBotCommands()">↻ Refresh</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>COMMAND</th><th>REPLY TEXT</th><th>ACTION</th></tr></thead>
+              <tbody id="commands-tbody"><tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // ─────────────── AUTH ───────────────
+    async function checkAuth() {
+      try {
+        const r = await fetch('/api/admin/check');
+        if (r.ok) showDashboard();
+      } catch {}
+    }
+
+    document.getElementById('admin-password').addEventListener('keydown', e => {
+      if (e.key === 'Enter') login();
+    });
+
+    document.getElementById('login-btn').addEventListener('click', login);
+
+    async function login() {
+      const pass = document.getElementById('admin-password').value;
+      const err  = document.getElementById('login-error');
+      const btn  = document.getElementById('login-btn');
+      btn.textContent = '// AUTHENTICATING...';
+      err.textContent = '';
+      try {
+        const r = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pass })
+        });
+        const d = await r.json();
+        if (d.success) {
+          showDashboard();
+        } else {
+          err.textContent = '// ACCESS DENIED — INVALID CREDENTIALS';
+          btn.textContent = 'AUTHENTICATE →';
+        }
+      } catch {
+        err.textContent = '// NETWORK ERROR';
+        btn.textContent = 'AUTHENTICATE →';
+      }
+    }
+
+    async function logout() {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      location.reload();
+    }
+    document.getElementById('logout-btn').addEventListener('click', logout);
+
+    function showDashboard() {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard').classList.add('active');
+      loadOverview();
+    }
+
+    // ─────────────── TABS ───────────────
+    function showTab(name) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelector(`[data-tab="${name}"]`).classList.add('active');
+
+      const loaders = { overview: loadOverview, subscribers: loadSubscribers, telegram: loadTelegramUsers, lore: loadLore, tracks: loadTracks, commands: loadBotCommands };
+      if (loaders[name]) loaders[name]();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.addEventListener('click', () => showTab(el.dataset.tab));
+    });
+
+    // ─────────────── OVERVIEW ───────────────
+    async function loadOverview() {
+      try {
+        const [subR, loreR, tracksR] = await Promise.all([
+          fetch('/api/admin/subscribers'),
+          fetch('/api/admin/lore'),
+          fetch('/api/admin/tracks')
+        ]);
+        const subD   = await subR.json();
+        const loreD  = await loreR.json();
+        const trackD = await tracksR.json();
+
+        document.getElementById('stat-web-subs').textContent   = subD.web?.length ?? '—';
+        document.getElementById('stat-tg-users').textContent   = subD.telegram?.length ?? '—';
+        document.getElementById('stat-lore-count').textContent = loreD.lore?.length ?? '—';
+        document.getElementById('stat-tracks-count').textContent = trackD.tracks?.filter(t => t.active).length ?? '—';
+      } catch {}
+    }
+
+    // ─────────────── SUBSCRIBERS ───────────────
+    async function loadSubscribers() {
+      const tbody = document.getElementById('subscribers-tbody');
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Loading...</td></tr>';
+      const r = await fetch('/api/admin/subscribers');
+      const d = await r.json();
+      if (!d.web?.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No subscribers yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = d.web.map((s, i) => `
+        <tr>
+          <td style="color:var(--text-muted)">${i + 1}</td>
+          <td style="font-family:var(--font-mono)">${s.email}</td>
+          <td style="color:var(--text-muted);font-size:0.78rem">${new Date(s.subscribed_at).toLocaleString()}</td>
+          <td><button class="btn btn--danger btn--sm" onclick="deleteSubscriber(${s.id})">✕ Remove</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function deleteSubscriber(id) {
+      if (!confirm('Remove this subscriber?')) return;
+      await fetch('/api/admin/subscriber/' + id, { method: 'DELETE' });
+      loadSubscribers();
+      showAlert('alert-subscribers', 'Subscriber removed.', 'success');
+    }
+
+    // ─────────────── TELEGRAM USERS ───────────────
+    async function loadTelegramUsers() {
+      const tbody = document.getElementById('tg-users-tbody');
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">Loading...</td></tr>';
+      const r = await fetch('/api/admin/subscribers');
+      const d = await r.json();
+      if (!d.telegram?.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No Telegram users yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = d.telegram.map(u => `
+        <tr>
+          <td style="font-family:var(--font-mono);color:var(--text-muted)">${u.telegram_id}</td>
+          <td style="font-family:var(--font-mono)">@${u.username || '—'}</td>
+          <td>${u.first_name || '—'}</td>
+          <td style="font-family:var(--font-mono);color:var(--text-muted)">${u.email || '—'}</td>
+          <td><span class="badge badge--secret">Stage ${u.arg_progress || 0}</span></td>
+          <td style="color:var(--text-muted);font-size:0.78rem">${new Date(u.joined_at).toLocaleString()}</td>
+          <td><button class="btn btn--danger btn--sm" onclick="deleteTgUser(${u.telegram_id})">✕ Remove</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function deleteTgUser(id) {
+      if (!confirm('Remove this Telegram user?')) return;
+      await fetch('/api/admin/telegram-user/' + id, { method: 'DELETE' });
+      loadTelegramUsers();
+    }
+
+    // ─────────────── LORE ───────────────
+    async function loadLore() {
+      const tbody = document.getElementById('lore-tbody');
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Loading...</td></tr>';
+      const r = await fetch('/api/admin/lore');
+      const d = await r.json();
+      if (!d.lore?.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No lore fragments yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = d.lore.map((l, i) => `
+        <tr>
+          <td style="color:var(--text-muted)">${i + 1}</td>
+          <td><span class="badge badge--${l.fragment_type}">${l.fragment_type}</span></td>
+          <td style="font-family:var(--font-mono);font-size:0.78rem;max-width:500px;word-break:break-word">${escHtml(l.content)}</td>
+          <td><button class="btn btn--danger btn--sm" onclick="deleteLore(${l.id})">✕ Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function addLoreFragment() {
+      const type = document.getElementById('lore-type').value;
+      const content = document.getElementById('lore-content').value.trim();
+      if (!content) { showAlert('alert-lore', 'Content cannot be empty.', 'error'); return; }
+      const r = await fetch('/api/admin/lore', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, content })
+      });
+      const d = await r.json();
+      if (d.success) {
+        document.getElementById('lore-content').value = '';
+        showAlert('alert-lore', 'Fragment added successfully.', 'success');
+        loadLore();
+      } else {
+        showAlert('alert-lore', d.error || 'Error.', 'error');
+      }
+    }
+
+    async function deleteLore(id) {
+      if (!confirm('Delete this lore fragment?')) return;
+      await fetch('/api/admin/lore/' + id, { method: 'DELETE' });
+      showAlert('alert-lore', 'Fragment deleted.', 'success');
+      loadLore();
+    }
+
+    // ─────────────── TRACKS ───────────────
+    function fmtDuration(s) {
+      const m = Math.floor(s / 60), sec = s % 60;
+      return `${m}:${sec.toString().padStart(2, '0')}`;
+    }
+
+    async function loadTracks() {
+      const tbody = document.getElementById('tracks-tbody');
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Loading...</td></tr>';
+      const r = await fetch('/api/admin/tracks');
+      const d = await r.json();
+      if (!d.tracks?.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">No tracks yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = d.tracks.map((t, i) => `
+        <tr>
+          <td style="color:var(--text-muted)">${i + 1}</td>
+          <td style="font-family:var(--font-mono)">${escHtml(t.title)}</td>
+          <td style="color:var(--text-muted)">${fmtDuration(t.duration)}</td>
+          <td style="color:var(--text-muted)">${escHtml(t.streams)}</td>
+          <td><span class="badge badge--${t.active ? 'active' : 'inactive'}">${t.active ? 'ACTIVE' : 'INACTIVE'}</span></td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn--ghost btn--sm" onclick="toggleTrack(${t.id}, ${t.active}, '${escHtml(t.title)}', ${t.duration}, '${escHtml(t.streams)}', '${escHtml(t.cover)}')">${t.active ? '⏸ Disable' : '▶ Enable'}</button>
+            <button class="btn btn--danger btn--sm" onclick="deleteTrack(${t.id})">✕ Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function addTrack() {
+      const title = document.getElementById('track-title').value.trim();
+      const duration = document.getElementById('track-duration').value.trim();
+      const streams = document.getElementById('track-streams').value.trim();
+      const cover = document.getElementById('track-cover').value.trim();
+      if (!title || !duration) { showAlert('alert-tracks', 'Title and duration are required.', 'error'); return; }
+      const r = await fetch('/api/admin/tracks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, duration, streams, cover })
+      });
+      const d = await r.json();
+      if (d.success) {
+        ['track-title','track-duration','track-streams','track-cover'].forEach(id => document.getElementById(id).value = '');
+        showAlert('alert-tracks', 'Track added successfully.', 'success');
+        loadTracks();
+      } else {
+        showAlert('alert-tracks', d.error || 'Error.', 'error');
+      }
+    }
+
+    async function toggleTrack(id, currentActive, title, duration, streams, cover) {
+      await fetch('/api/admin/tracks/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, duration, streams, cover, active: !currentActive })
+      });
+      loadTracks();
+    }
+
+    async function deleteTrack(id) {
+      if (!confirm('Delete this track?')) return;
+      await fetch('/api/admin/tracks/' + id, { method: 'DELETE' });
+      showAlert('alert-tracks', 'Track deleted.', 'success');
+      loadTracks();
+    }
+
+    // ─────────────── BROADCAST ───────────────
+    async function sendBroadcast() {
+      const msg = document.getElementById('broadcast-msg').value.trim();
+      if (!msg) { showAlert('alert-broadcast', 'Message cannot be empty.', 'error'); return; }
+      const btn = document.getElementById('broadcast-btn');
+      const btnText = document.getElementById('broadcast-btn-text');
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="spinner"></span> Sending...';
+
+      const r = await fetch('/api/admin/broadcast', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: msg })
+      });
+      const d = await r.json();
+
+      btn.disabled = false;
+      btnText.textContent = '📡 SEND BROADCAST';
+
+      if (d.success) {
+        showAlert('alert-broadcast', `✓ Broadcast sent: ${d.sent} delivered, ${d.failed} failed.`, 'success');
+        document.getElementById('broadcast-msg').value = '';
+      } else {
+        showAlert('alert-broadcast', d.error || 'Broadcast failed.', 'error');
+      }
+    }
+
+    // ─────────────── BOT COMMANDS ───────────────
+    let cachedCommands = [];
+
+    async function loadBotCommands() {
+      const tbody = document.getElementById('commands-tbody');
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Loading...</td></tr>';
+      const r = await fetch('/api/admin/commands');
+      const d = await r.json();
+      if (!d.commands?.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">No custom commands yet.</td></tr>';
+        return;
+      }
+      cachedCommands = d.commands;
+      tbody.innerHTML = d.commands.map((c, i) => `
+        <tr>
+          <td style="color:var(--text-muted)">${i + 1}</td>
+          <td style="font-family:var(--font-mono);color:var(--accent)">/${escHtml(c.command_name)}</td>
+          <td style="font-family:var(--font-mono);font-size:0.78rem;max-width:500px;white-space:pre-wrap;word-break:break-word">${escHtml(c.response_text)}</td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn--ghost btn--sm" onclick="editBotCommandByIndex(${i})">✎ Edit</button>
+              <button class="btn btn--danger btn--sm" onclick="deleteBotCommand(${c.id})">✕ Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function addBotCommand() {
+      const name = document.getElementById('command-name').value.trim();
+      const text = document.getElementById('command-text').value.trim();
+      if (!name || !text) { showAlert('alert-commands', 'Command name and response text are required.', 'error'); return; }
+      
+      const r = await fetch('/api/admin/commands', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, text })
+      });
+      const d = await r.json();
+      if (d.success) {
+        document.getElementById('command-name').value = '';
+        document.getElementById('command-text').value = '';
+        showAlert('alert-commands', 'Command saved successfully.', 'success');
+        loadBotCommands();
+      } else {
+        showAlert('alert-commands', d.error || 'Error.', 'error');
+      }
+    }
+
+    function editBotCommandByIndex(index) {
+      const cmd = cachedCommands[index];
+      if (!cmd) return;
+      document.getElementById('command-name').value = cmd.command_name;
+      document.getElementById('command-text').value = cmd.response_text;
+      document.getElementById('command-name').focus();
+      showAlert('alert-commands', `Editing /${cmd.command_name}. Click "Save Command" to update.`, 'success');
+    }
+
+    async function deleteBotCommand(id) {
+      if (!confirm('Delete this command?')) return;
+      await fetch('/api/admin/commands/' + id, { method: 'DELETE' });
+      showAlert('alert-commands', 'Command deleted.', 'success');
+      loadBotCommands();
+    }
+
+    // ─────────────── UTILS ───────────────
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      el.textContent = '// ' + msg;
+      el.className = `alert alert--${type} show`;
+      setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Init
+    checkAuth();
+  </script>
+</body>
+</html>
